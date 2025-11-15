@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorează cultura României</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Explorează cultura României!</h1>
+      <p>
+        Faceți clic pe diferite elemente de pe pagina web pentru a afla mai
+        multe!
+      </p>
+    </header>
+
+    <main>
+      <section class="category">
+        <h2>Orașe</h2>
+        <div class="carousel-container">
+          <button class="arrow left">&#10094;</button>
+          <div class="carousel">
+            <div class="carousel-track" id="cities-cards"></div>
+          </div>
+          <button class="arrow right">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="category">
+        <h2>Mâncăruri tradiționale</h2>
+        <div class="carousel-container">
+          <button class="arrow left">&#10094;</button>
+          <div class="carousel">
+            <div class="carousel-track" id="foods-cards"></div>
+          </div>
+          <button class="arrow right">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="category">
+        <h2>Castele și cetăți</h2>
+        <div class="carousel-container">
+          <button class="arrow left">&#10094;</button>
+          <div class="carousel">
+            <div class="carousel-track" id="castles-cards"></div>
+          </div>
+          <button class="arrow right">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="category">
+        <h2>Natură și peisaje</h2>
+        <div class="carousel-container">
+          <button class="arrow left">&#10094;</button>
+          <div class="carousel">
+            <div class="carousel-track" id="nature-cards"></div>
+          </div>
+          <button class="arrow right">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="category">
+        <h2>Locuri și monumente</h2>
+        <div class="carousel-container">
+          <button class="arrow left">&#10094;</button>
+          <div class="carousel">
+            <div class="carousel-track" id="sites-cards"></div>
+          </div>
+          <button class="arrow right">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="category">
+        <h2>Harta României</h2>
+        <div id="map" style="height: 700px; margin: 2rem"></div>
+      </section>
+    </main>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <span id="closePopup" class="close">&times;</span>
+        <img id="popupImage" src="" alt="" />
+        <h3 id="popupTitle"></h3>
+        <p id="popupText"></p>
+        <a id="popupLink" href="#" target="_blank">Vezi pe Wikipedia</a>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>

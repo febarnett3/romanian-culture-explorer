@@ -1,0 +1,232 @@
+/* General Layout */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #0b0b0d 0%, #141414 100%);
+  color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c8102e #0b0b0d;
+}
+
+/* 🇷🇴 Header */
+header {
+  text-align: center;
+  background: linear-gradient(90deg, #002b7f, #fcd116, #ce1126);
+  color: #fff;
+  padding: 1.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  border-bottom: 3px solid #fcd116;
+}
+
+/* Section spacing */
+.category {
+  margin: 3rem 0;
+}
+
+/* 🇷🇴 Section Titles */
+.category h2 {
+  margin-left: 2rem;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #fcd116;
+  letter-spacing: 1px;
+  border-left: 6px solid #ce1126;
+  padding-left: 0.8rem;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* 🎞️ Horizontal carousel layout */
+/* 🇷🇴 Carousel Container with Arrows */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #fcd116;
+  color: #fcd116;
+  font-size: 2rem;
+  width: 45px;
+  height: 70px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.arrow:hover {
+  background: rgba(206, 17, 38, 0.8);
+  border-color: #ce1126;
+  color: #fff;
+}
+
+.arrow.left {
+  left: 10px;
+}
+
+.arrow.right {
+  right: 10px;
+}
+
+.carousel {
+  display: flex;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+  margin: 1rem 0 0;
+}
+
+.carousel-track {
+  display: flex;
+  will-change: transform;
+  transition: transform 0.2s ease-out;
+}
+
+.category:nth-of-type(even) .carousel-track {
+  animation-direction: reverse;
+}
+
+.carousel-track::after {
+  content: "";
+  display: block;
+  width: 100%;
+}
+
+/* Card Design */
+.card {
+  flex: 0 0 190px;
+  background: linear-gradient(180deg, #1d1d1f 0%, #202224 100%);
+  border-radius: 12px;
+  margin: 0 0.7rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(252, 209, 22, 0.4);
+  border-color: #fcd116;
+}
+
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom: 2px solid rgba(206, 17, 38, 0.5);
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  padding: 0.6rem;
+  text-align: center;
+  color: #f9f9f9;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Auto-scroll animation */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Popup styling */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* 👈 add this line or increase the existing value */
+  backdrop-filter: blur(3px);
+}
+
+.hidden {
+  display: none;
+}
+
+/* 🇷🇴 Popup Window */
+.popup-content {
+  background: linear-gradient(180deg, #1a1a1d 0%, #222 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 550px;
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(252, 209, 22, 0.25);
+  border-top: 4px solid #ce1126;
+  border-bottom: 4px solid #002b7f;
+  position: relative;
+  animation: fadeIn 0.4s ease;
+}
+
+.popup-content img {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(252, 209, 22, 0.5);
+}
+
+.popup-content a {
+  color: #fcd116;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.popup-content a:hover {
+  color: #ce1126;
+}
+
+.close {
+  float: right;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #fcd116;
+  transition: color 0.2s ease;
+}
+
+.close:hover {
+  color: #ce1126;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
